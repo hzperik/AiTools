@@ -1,0 +1,31 @@
+spring:
+  ai:
+    openai:
+      base-url: https://dashscope.aliyuncs.com/compatible-mode/
+      api-key: sk-35d252365b344f91b2621c9ff9c91b92
+      chat:
+        options:
+          model: qwen-plus-2025-07-28
+          temperature: 0.7
+      embedding:
+        options:
+          model: text-embedding-v3
+          dimensions: 1024
+
+    mcp:
+      client:
+        sse:
+          connections:
+            server1:
+              url: https://mcp.api-inference.modelscope.net
+              sse-endpoint: 2077245dd30a4d/sse
+        stdio:
+          servers-configuration: classpath:mcp-tools.json  #配置stdio，读取json配置项
+
+  servlet:
+    multipart:
+      max-file-size: 30MB
+      max-request-size: 30MB
+
+server:
+  port: 8080
